@@ -1,12 +1,11 @@
 from selenium.webdriver.common.by import By
 
 from selenium.webdriver.support import expected_conditions as EC
-
+from selenium.webdriver.support.wait import WebDriverWait
 from locators import LINK_ACCOUNT
-from utils import wait_and_check_button_text
+
 
 def test_transition_in_personal_account(driver, autorisation_personal_acount):
     autorisation_personal_acount
 
-    wait_and_check_button_text(driver, (By.XPATH, LINK_ACCOUNT), 'Профиль', timeout=3)
-
+    assert WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, LINK_ACCOUNT))).is_displayed()

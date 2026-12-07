@@ -15,8 +15,7 @@ class TestLogin:
 
         fill_login_form(driver)
                 
-        element = WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER)))
-        assert element.is_displayed()
+        assert WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER))).is_displayed()
 
     def test_login_via_personal_cabinet_button(self, driver):
         
@@ -26,8 +25,7 @@ class TestLogin:
 
         fill_login_form(driver)
 
-        element = WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER)))
-        assert element.is_displayed()
+        assert WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER))).is_displayed()
         
 
     def test_login_via_registration_form_button(self, driver):
@@ -43,8 +41,7 @@ class TestLogin:
 
         fill_login_form(driver)
 
-        element = WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER)))
-        assert element.is_displayed()
+        assert WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER))).is_displayed()
         
 
     def test_login_via_password_recover_form_button(self, driver):
@@ -58,7 +55,6 @@ class TestLogin:
 
         fill_login_form(driver)
 
-        element = WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER)))
-        assert element.is_displayed()        
+        assert WebDriverWait(driver, 3).until(EC.visibility_of_element_located((By.XPATH, BUTTON_ORDER))).is_displayed()        
 
 
